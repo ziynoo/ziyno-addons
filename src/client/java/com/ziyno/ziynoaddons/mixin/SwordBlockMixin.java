@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SwordBlockMixin {
 	private float ziyno$swingProgress;
 
-	@Inject(method = "renderArmWithItem", at = @At("HEAD"))
+	@Inject(method = "submitArmWithItem", at = @At("HEAD"))
 	private void ziyno$captureSwingProgress(
 			AbstractClientPlayer player,
 			float partialTick,

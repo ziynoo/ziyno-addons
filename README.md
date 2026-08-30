@@ -19,7 +19,7 @@ Commands:
 
 ## Requirements
 
-- Minecraft Java Edition 26.1.2
+- Minecraft Java Edition 26.2
 - Java 25
-- Fabric Loader 0.19.3 or newer
-- Fabric API 0.154.2+26.1.2
+- Fabric Loader 0.19.5 or newer
+- Fabric API 0.158.0+26.2

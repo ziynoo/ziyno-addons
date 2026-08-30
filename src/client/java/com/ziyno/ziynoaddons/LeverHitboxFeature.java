@@ -1,11 +1,9 @@
 package com.ziyno.ziynoaddons;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -51,28 +49,32 @@ public final class LeverHitboxFeature {
 			}
 		});
 
-		LevelRenderEvents.AFTER_SOLID_FEATURES.register(context -> {
+		LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
 			Minecraft client = Minecraft.getInstance();
 			if (!enabled || client.level == null || nearbyLevers.isEmpty()) return;
 
 			Vec3 camera = context.levelState().cameraRenderState.pos;
 			if (camera == null) return;
 
-			VertexConsumer lines = context.bufferSource().getBuffer(RenderTypes.lines());
 			for (BlockPos pos : nearbyLevers) {
 				BlockState state = client.level.getBlockState(pos);
 				if (!(state.getBlock() instanceof LeverBlock)) continue;
 
-				ShapeRenderer.renderShape(
-						context.poseStack(),
-						lines,
-						state.getShape(client.level, pos),
+				context.poseStack().pushPose();
+				context.poseStack().translate(
 						pos.getX() - camera.x,
 						pos.getY() - camera.y,
-						pos.getZ() - camera.z,
-						WHITE,
-						LINE_WIDTH
+						pos.getZ() - camera.z
 				);
+				context.submitNodeCollector().submitShapeOutline(
+						context.poseStack(),
+						state.getShape(client.level, pos),
+						RenderTypes.lines(),
+						WHITE,
+						LINE_WIDTH,
+						false
+				);
+				context.poseStack().popPose();
 			}
 		});
 

@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ItemInHandRenderer.class)
 public abstract class NoHandSwayMixin {
 	private static final String HAND_RENDER_METHOD =
-			"renderHandsWithItems(FLcom/mojang/blaze3d/vertex/PoseStack;"
+			"submitHandsWithItems(FLcom/mojang/blaze3d/vertex/PoseStack;"
 					+ "Lnet/minecraft/client/renderer/SubmitNodeCollector;"
 					+ "Lnet/minecraft/client/player/LocalPlayer;I)V";
 	private static final String ROTATE_POSE_TARGET =

@@ -46,7 +46,7 @@ public final class ZiynoAddons implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		LOGGER.info("Ziyno Addons client initialized for Minecraft 26.1.2");
+		LOGGER.info("Ziyno Addons client initialized for Minecraft 26.2");
 		ZiynoConfig.load();
 		registerCampCommands();
 		registerFeatureCommands();
@@ -211,7 +211,7 @@ public final class ZiynoAddons implements ClientModInitializer {
 							|| (remainingServerTicks <= 0 && releaseNowTicks <= 0)) return;
 
 					Minecraft client = Minecraft.getInstance();
-					if (client.screen != null || client.options.hideGui) return;
+					if (client.gui.screen() != null || client.gui.hud.isHidden()) return;
 
 					String text;
 					int color;
