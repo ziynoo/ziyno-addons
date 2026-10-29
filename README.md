@@ -9,6 +9,7 @@ Features:
  - sword blocking
  - prevent placing player heads
  - fast visual sneak
+ - old 1.8 rod position
 
 Commands:
 - /leverhitbox toggle to enable/disable lever highlighting
@@ -16,6 +17,7 @@ Commands:
 - /nohandsway toggle to enable/disable nohandsway
 - /lbtimer <seconds> to configure the lb timer, /lbtimer 0 to disable it
 - /camps to show the average and median blood camps in a sesion, /allcamps to list out all camps (both are measured in tick time)
+- /toggle oldrod to enable/disable 1.8 rod position
 
 ## Requirements
 
